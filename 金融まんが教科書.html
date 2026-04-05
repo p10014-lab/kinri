@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界と財布をつなぐ本 ── 金融まんが教科書</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hiragino Sans','Yu Gothic',sans-serif;background:#f7f6f2;color:#1a1a1a;font-size:15px;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:2rem 1.2rem}
+
+/* Cover */
+.cover{text-align:center;padding:3rem 1rem 2.5rem;background:#fff;border-radius:12px;border:0.5px solid #ddd;margin-bottom:2rem}
+.cover-eyebrow{font-size:11px;letter-spacing:0.15em;color:#888;margin-bottom:0.75rem}
+.cover-title{font-size:30px;font-weight:700;color:#1a1a1a;margin-bottom:0.5rem}
+.cover-sub{font-size:15px;color:#555;margin-bottom:1.5rem}
+.cover-tag{display:inline-block;background:#E6F1FB;color:#185FA5;font-size:13px;padding:4px 14px;border-radius:20px;font-weight:500}
+
+/* Chapter nav */
+.chapter-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.nav-btn{font-size:13px;padding:6px 14px;border:0.5px solid #ccc;border-radius:20px;background:#fff;cursor:pointer;color:#333;transition:all 0.15s}
+.nav-btn:hover{background:#f0f4ff;border-color:#378ADD}
+.nav-btn.active{background:#1F4E79;color:#fff;border-color:#1F4E79}
+
+/* Sections */
+.chapter-section{display:none}
+.chapter-section.visible{display:block}
+
+/* Chapter header */
+.chapter-header{background:#1F4E79;color:#fff;padding:1rem 1.4rem;border-radius:10px 10px 0 0;margin-bottom:0}
+.chapter-eyebrow{font-size:11px;opacity:0.7;letter-spacing:0.1em;margin-bottom:4px}
+.chapter-title-text{font-size:20px;font-weight:700}
+.chapter-body{background:#fff;border-radius:0 0 10px 10px;border:0.5px solid #ddd;border-top:none;padding:1.5rem 1.4rem;margin-bottom:2rem}
+
+/* Dialogue */
+.dialogue{margin-bottom:1.1rem}
+.dialogue-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.75rem}
+.dialogue-row.right{flex-direction:row-reverse}
+.avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:2px}
+.av-g{background:#dbeeff;color:#185FA5}
+.av-s{background:#d4f0e5;color:#0a6640}
+.bubble-wrap{max-width:78%}
+.speaker{font-size:11px;color:#888;margin-bottom:3px}
+.speaker.r{text-align:right}
+.bubble{padding:10px 14px;font-size:14px;line-height:1.65;border-radius:4px 12px 12px 12px}
+.bubble.g{background:#f2f4f8;border:0.5px solid #ddd}
+.bubble.s{background:#d4f0e5;color:#0a4a2e;border-radius:12px 4px 12px 12px}
+
+/* Callouts */
+.callout{margin:1.2rem 0;padding:12px 16px;border-left:3px solid #378ADD;background:#EBF4FD;border-radius:0 8px 8px 0;font-size:14px;line-height:1.7;color:#0C447C}
+.callout.warn{border-left-color:#BA7517;background:#FEF3E2;color:#5a3a00}
+.callout.code{border-left-color:#3B6D11;background:#EAF3DE;color:#1a3d08;font-family:'Courier New',monospace;font-size:13px;white-space:pre-wrap;word-break:break-all}
+.callout.key{border-left-color:#8B5CF6;background:#F5F0FF;color:#3B1F8C}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:1.2rem 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:#1F4E79;color:#fff;font-weight:600;padding:8px 11px;text-align:left;border:0.5px solid #155085}
+td{padding:8px 11px;border:0.5px solid #ddd;color:#1a1a1a;vertical-align:top;line-height:1.5}
+tr:nth-child(even) td{background:#f7f9ff}
+
+/* TOC */
+.toc-item{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:0.5px solid #eee;cursor:pointer;color:#1a1a1a}
+.toc-item:hover .toc-title{color:#185FA5;text-decoration:underline}
+.toc-num{font-size:22px;font-weight:700;color:#ddd;min-width:32px}
+.toc-title{font-size:15px;font-weight:600}
+.toc-sub{font-size:12px;color:#888;margin-top:2px}
+
+/* Summary box */
+.summary{background:#1F4E79;color:#fff;padding:1.2rem 1.4rem;border-radius:8px;margin:1.5rem 0}
+.summary-title{font-size:13px;opacity:0.75;margin-bottom:0.5rem;letter-spacing:0.05em}
+.summary li{font-size:14px;line-height:1.8;padding-left:1.2em;position:relative}
+.summary li::before{content:'✓';position:absolute;left:0;opacity:0.7}
+
+/* Nav buttons at bottom */
+.nav-bottom{display:flex;justify-content:space-between;margin-top:1.5rem}
+.nav-bottom button{font-size:13px;padding:8px 18px;border:0.5px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;color:#333}
+.nav-bottom button:hover{background:#f0f4ff;border-color:#378ADD}
+
+/* Highlight text */
+strong{font-weight:700;color:#1a1a1a}
+em{font-style:normal;background:#FFF8E7;padding:0 2px;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-eyebrow">FINANCIAL MANGA TEXTBOOK</div>
+  <div class="cover-title">世界と財布をつなぐ本</div>
+  <div class="cover-sub">主人公「ゲンス」が金融を学ぶ物語<br>── スクショの意味がわからない朝から、全部理解できる夜まで ──</div>
+  <div class="cover-tag">全7話 完全版</div>
+</div>
+
+<!-- Nav -->
+<div class="chapter-nav">
+  <button class="nav-btn active" onclick="go('toc')">目次</button>
+  <button class="nav-btn" onclick="go('ch1')">第1話</button>
+  <button class="nav-btn" onclick="go('ch2')">第2話</button>
+  <button class="nav-btn" onclick="go('ch3')">第3話</button>
+  <button class="nav-btn" onclick="go('ch4')">第4話</button>
+  <button class="nav-btn" onclick="go('ch5')">第5話</button>
+  <button class="nav-btn" onclick="go('ch6')">第6話</button>
+  <button class="nav-btn" onclick="go('ch7')">第7話</button>
+</div>
+
+<!-- TOC -->
+<div id="toc" class="chapter-section visible">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">TABLE OF CONTENTS</div>
+    <div class="chapter-title-text">目次</div>
+  </div>
+  <div class="chapter-body">
+    <div class="toc-item" onclick="go('ch1')">
+      <div class="toc-num">1</div>
+      <div><div class="toc-title">スクショの意味がわからない</div><div class="toc-sub">日本10年国債2.38%・フランス燃料危機・UBS問題・香港デバイス規制の読み方</div></div>
+    </div>
+    <div class="toc-item" onclick="go('ch2')">
+      <div class="toc-num">2</div>
+      <div><div class="toc-title">国債ってなんだ ── 政策金利との決定的な違い</div><div class="toc-sub">政策金利・表面利率・利回り・価格と利回りの逆相関</div></div>
+    </div>
+    <div class="toc-item" onclick="go('ch3')">
+      <div class="toc-num">3</div>
+      <div><div class="toc-title">含み損とは何か ── お金は本当に消えるのか</div><div class="toc-sub">含み損vs実損・計算式・地銀破綻のメカニズム・SVBとの比較</div></div>
+    </div>
+    <div class="toc-item" onclick="go('ch4')">
+      <div class="toc-num">4</div>
+      <div><div class="toc-title">市場が決めるって誰が決めるの ── 指値オペとYCC</div><div class="toc-sub">市場プレイヤー・日銀の「蛇口」・指値オペの仕組み・YCC撤廃の意味</div></div>
+    </div>
+    <div class="toc-item" onclick="go('ch5')">
+      <div class="toc-num">5</div>
+      <div><div class="toc-title">国債は買える？NISAとiDeCoは？</div><div class="toc-sub">個人向け国債・変動10年・ポートフォリオ設計・生保・GPIF</div></div>
+    </div>
+    <div class="toc-item" onclick="go('ch6')">
+      <div class="toc-num">6</div>
+      <div><div class="toc-title">住宅ローンの金利は何で決まるのか</div><div class="toc-sub">変動vs固定・短期プライムレート計算式・繰上げ返済の数字</div></div>
+    </div>
+    <div class="toc-item" onclick="go('ch7')">
+      <div class="toc-num">7</div>
+      <div><div class="toc-title">全部つながった ── 5層の因果チェーン</div><div class="toc-sub">イラン戦争→財布まで一直線。毎朝チェックする4つの指標</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CH1 -->
+<div id="ch1" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第1話</div>
+    <div class="chapter-title-text">スクショの意味がわからない</div>
+  </div>
+  <div class="chapter-body">
+    <div class="dialogue">
+      <div class="dialogue-row">
+        <div class="avatar av-g">G</div>
+        <div class="bubble-wrap"><div class="speaker">ゲンス（主人公）</div>
+        <div class="bubble g">朝8時にXを見てたら怖いスクショが大量に流れてきた。「日本の10年国債が2.38%、今世紀最高」「リーマン再来？」「フランスでガソリン切れ」……何がどうやばいのか全然わからん。</div></div>
+      </div>
+      <div class="dialogue-row right">
+        <div class="avatar av-s">先</div>
+        <div class="bubble-wrap"><div class="speaker r">先生</div>
+        <div class="bubble s">まず5枚のスクショが何を言っていたか整理しよう。全部根っこは「イランの戦争」から来てる。</div></div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th>スクショ</th><th>何が起きていたか</th><th>なぜ怖いのか</th></tr>
+      <tr><td>①③⑥</td><td>日本10年国債の利回りが<strong>2.38%</strong>に急騰（21世紀最高水準）</td><td>住宅ローン・銀行の含み損・政府の利払い費が全部増える。日本全体のコストが上がる信号</td></tr>
+      <tr><td>②</td><td>UBSが4.7億ドル規模の不動産ファンドの<strong>出金を停止</strong>。最長3年引き出せないと通知</td><td>2007年のベアー・スターンズと同じ動き。リーマンショックの1年前の前兆パターンと指摘</td></tr>
+      <tr><td>④</td><td>フランスでガソリンスタンド<strong>200か所以上が軽油切れ</strong></td><td>イランの反撃で湾岸の精製能力30〜40%が破壊。欧州規模の燃料危機が現実化</td></tr>
+      <tr><td>⑤</td><td>「日本経済に<strong>スタグフレーション</strong>の影」（Bloomberg報道）</td><td>物価高＋景気悪化が同時に起きる最悪パターン。日銀が利上げも利下げもできない手詰まり状態</td></tr>
+      <tr><td>⑦</td><td>香港が3月23日から<strong>デバイスのパスワード提供</strong>を義務化（国家安全保障法改正）</td><td>日本企業・技術者の香港渡航リスクが急上昇。拒否は刑事犯罪</td></tr>
+    </table></div>
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">これ全部「イランの戦争」が原因なの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">そう。2026年2月28日に米国とイスラエルがイランを攻撃した。ホルムズ海峡（世界の原油20%が通る喉元）が事実上封鎖されて、エネルギー→物価→金利→株→不動産→生活費の順番で全部に波及している。</div></div>
+    </div>
+
+    <div class="callout" style="margin-top:1.2rem">
+      <strong>エネルギー＝経済の血液。</strong>ホルムズ海峡は世界の石油の20%が通る幅33キロの海峡。そこが詰まると全身（世界経済）に影響が出る。日本は原油輸入の94%を中東に依存しており、そのタンカーの80%がホルムズを通る。
+    </div>
+
+    <div class="nav-bottom">
+      <span></span>
+      <button onclick="go('ch2')">次の話へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CH2 -->
+<div id="ch2" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第2話</div>
+    <div class="chapter-title-text">国債ってなんだ ── 政策金利との決定的な違い</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">「10年国債の利回りが2.38%」ってよく聞くけど、国債って誰が発行するの？日銀？財務省？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">国債を発行するのは<strong>財務省（政府）</strong>。日銀じゃない。政府が「お金が足りないから貸してください」と言って投資家に売る借用証書だよ。</div></div>
+    </div>
+
+    <div class="callout key" style="margin-top:1.2rem">
+      <strong>国債の超基本：</strong><br>
+      「100万円貸してくれたら、毎年2万円の利子を払い、10年後に100万円返します」<br>
+      これが「額面100万円・表面利率2%・満期10年」の国債。<br><br>
+      表面利率（クーポン）＝発行時に決まる。一生変わらない。<br>
+      利回り＝今の市場価格で買ったときの実際の儲け率。毎日変わる。
+    </div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">政策金利って国債と何が違うの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">一番大事な違いは「誰が決めるか」。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th></th><th>政策金利</th><th>国債金利（長期金利）</th></tr>
+      <tr><td>決める人</td><td>日銀が会議で議決</td><td>市場参加者の売り買い</td></tr>
+      <tr><td>現在の水準</td><td>約0.5%</td><td>約2.38%</td></tr>
+      <tr><td>何に連動</td><td>変動住宅ローン</td><td>固定住宅ローン</td></tr>
+      <tr><td>アナロジー</td><td>蛇口の開け閉め（日銀が操作）</td><td>川の流れ（全員の行動の結果）</td></tr>
+    </table></div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">「利回りが上がる」「利回りが下がる」ってどういう計算なの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">シンプルな割り算。「年間もらえるお金 ÷ 今の購入価格」がそのまま利回りになる。</div></div>
+    </div>
+
+    <div class="callout code">【利回りの計算式】
+利回り = 年間クーポン（利子） ÷ 現在の市場価格
+
+例：100万円の国債、利率2%（毎年2万円もらえる）
+
+市場価格100万円のとき → 2万円 ÷ 100万円 = 2.00%
+市場価格98万円のとき  → 2万円 ÷ 98万円  = 2.04%
+市場価格94万円のとき  → 2万円 ÷ 94万円  = 2.13%
+市場価格91万円のとき  → 2万円 ÷ 91万円  = 2.20%
+
+価格が下がる → 利回りが上がる（逆に動く）
+価格が上がる → 利回りが下がる</div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">なんで「国債が売られる」と価格が下がるの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">需要と供給の原理だよ。売り物が増えれば値段が下がる。株と同じ。「インフレが来そう・日銀が利上げしそう」というニュースで投資家が一斉に国債を売り出すと、売り圧力で価格が下がる。するとニュースで「長期金利が上昇した」と報道される。これは同じことを言っている。</div></div>
+    </div>
+
+    <div class="callout warn">
+      ニュースで「長期金利が上昇」<br>
+      ＝ 国債が売られて価格が下がった<br>
+      ＝ 同じことを2通りの言い方で表現しているだけ
+    </div>
+
+    <div class="nav-bottom">
+      <button onclick="go('ch1')">← 前の話</button>
+      <button onclick="go('ch3')">次の話へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CH3 -->
+<div id="ch3" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第3話</div>
+    <div class="chapter-title-text">含み損とは何か ── お金は本当に消えるのか</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">「地銀が含み損」ってよく聞くけど、含み損って何に対しての損なの？実際にお金が消えてるの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">「含み損」はまだお金が消えていない「状態」。「実損」は実際に売ってお金が確定して消えたとき。この違いが超重要。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th></th><th>含み損</th><th>実損</th></tr>
+      <tr><td>お金は消えた？</td><td><strong>まだ消えていない</strong></td><td><strong>消えた（確定）</strong></td></tr>
+      <tr><td>どういう状態？</td><td>今売ったら損になる「状態」</td><td>実際に売って損が確定した</td></tr>
+      <tr><td>何に対しての損？</td><td>自分が買ったときの価格との差</td><td>同じく、買値との差額</td></tr>
+      <tr><td>どうすれば防げる？</td><td>満期まで持ち続ければ損ゼロ</td><td>途中で売ると実損になる</td></tr>
+    </table></div>
+
+    <div class="callout code">【具体的な時系列】
+2024年：地銀Aが100万円で「利率1.7%の国債」を購入
+
+2026年3月：市場金利が2.38%に上昇
+  → この国債の市場価格：約94万円に下落
+  → 含み損 = 100万円 - 94万円 = ▲6万円（まだお金は消えていない！）
+
+ケースA：2034年の満期まで持ち続けた
+  → 財務省から100万円が返ってくる
+  → 含み損は消える。損ゼロ。
+
+ケースB：預金者が急に引き出しに来て、資金繰りのために売った
+  → 94万円しか入らない
+  → ▲6万円が「実損」として確定。お金が消えた。</div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">じゃあ持ち続ければいいじゃん。なんで地銀が問題になるの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">銀行は預金者のお金を預かっている。「引き出したい」と言われたら払わないといけない。でも持っているのは国債（現金じゃない）。だから売らざるを得なくなる。これが2023年のシリコンバレーバンク（SVB）が破綻した理由と全く同じ構造。</div></div>
+    </div>
+
+    <div class="callout warn">
+      <strong>地銀Aが1000億円の国債を保有。金利+1%で含み損約90億円発生。</strong><br>
+      → 預金者が「金利の高い他行に移したい」と一斉に引き出し<br>
+      → 現金が足りなくなって国債を売らざるを得ない<br>
+      → 90億円の含み損が「実損」として確定 → 最悪、経営危機<br><br>
+      含み損は「火薬庫」。ふだんは爆発しないが、<br>
+      何かのきっかけ（引き出しラッシュ）で一気に実損になる。
+    </div>
+
+    <div class="callout code">【含み損の計算式（デュレーション近似法）】
+価格変化率 ≒ −デュレーション × 金利変化幅
+
+10年国債のデュレーション ≒ 約8〜9年
+
+例：金利が2.0% → 2.38%に上がった（+0.38%）
+  価格変化率 ≒ −9 × 0.38% = −3.42%
+  100万円の国債 → 約96.6万円に下落
+  含み損 ▲3.4万円
+
+例：地銀が1000億円保有、金利+1.0%の場合
+  1000億円 × −9 × 1.0% = −90億円の含み損</div>
+
+    <div class="nav-bottom">
+      <button onclick="go('ch2')">← 前の話</button>
+      <button onclick="go('ch4')">次の話へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CH4 -->
+<div id="ch4" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第4話</div>
+    <div class="chapter-title-text">市場が決めるって誰が決めるの ── 指値オペとYCC</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">「国債金利は市場が決める」って言ってたけど、市場って結局誰が決めてるのかわからなくない？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">具体的に言うよ。実際に売買しているのはこの5種類のプレイヤー。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th>プレイヤー</th><th>なぜ国債を持つか</th><th>規模</th></tr>
+      <tr><td>国内銀行（メガバン・地銀）</td><td>預金者のお金で安全資産として運用</td><td>最大手</td></tr>
+      <tr><td>生命保険会社（日本生命・第一生命等）</td><td>保険料を「数十年後に払えばいい資金」として運用。安全性最優先。運用先の約40%が国内債券</td><td>数十兆円規模</td></tr>
+      <tr><td>GPIF（年金積立金管理運用独立行政法人）</td><td>公的年金の積立金を運用。国内債券に約62兆円。政府系の独立機関（日銀・財務省とは別）</td><td>約250兆円（世界最大）</td></tr>
+      <tr><td>日本銀行</td><td>金融政策目的。かつてYCCで無制限購入し国債全体の半分以上を保有したことも</td><td>特別</td></tr>
+      <tr><td>海外投資家（ヘッジファンド等）</td><td>円安・金利差を狙った売買。変動要因として大きい</td><td>変動的</td></tr>
+    </table></div>
+
+    <div class="callout code">【三菱UFJのトレーダーが朝9時にやること（イメージ）】
+「今日インフレデータが悪い数字が出そうだ」
+「日銀が利上げするかもしれない」
+→ 国債を持ち続けると価格が下がる（損する）
+→ 今のうちに売ろう → 売り注文を出す
+
+これを何千人もの別のトレーダーが同時にやると…
+→ 売り注文が殺到 → 国債の価格が下がる → 利回りが上がる
+
+「市場が決める」= 何千人ものプロが同時に売り買いした結果が今日の金利
+特定の誰かが決めるのではなく、全員の行動の合計が答えになる</div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">じゃあ日銀が「0.5%を超えたら全部買う」って宣言したら、なんで金利が上がらなくなるの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">フリマで考えてみて。</div></div>
+    </div>
+
+    <div class="callout">
+      <strong>フリマのアナロジー：</strong><br>
+      フリマで商品が値下がりしそうなとき、<br>
+      「980円を下回ったら俺が全部買う」という人がいれば<br>
+      → 絶対に980円以下にはならない<br><br>
+      日銀の指値オペも同じ：<br>
+      「金利が0.5%を超えたら（国債の価格が下がったら）日銀が全部買う」<br>
+      → 売りたい人は日銀が買ってくれるから安心して売れる<br>
+      → でも金利は0.5%以上に絶対上がらない<br>
+      → 日銀が「価格の下限を保証」している状態
+    </div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">今（2026年）もそれやってるの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">2024年3月に完全廃止した。「市場に自由に決めさせます」となった。だから今の2.38%が生まれた。YCC時代は0.5%を超えることすら許されなかった。</div></div>
+    </div>
+
+    <div class="callout warn">
+      <strong>YCC（イールドカーブコントロール）2016〜2024年の歴史：</strong><br>
+      日銀が「10年金利を0%付近に強制固定」と宣言<br>
+      → 金利が上がりそうになるたびに無制限で国債を購入<br>
+      → 日銀が日本の国債の半分以上を保有するという世界的に異常な状態に<br>
+      → 2024年「もう限界」として撤廃<br>
+      → 市場に金利決定権が戻り、一気に上昇 → 今の2.38%
+    </div>
+
+    <div class="nav-bottom">
+      <button onclick="go('ch3')">← 前の話</button>
+      <button onclick="go('ch5')">次の話へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CH5 -->
+<div id="ch5" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第5話</div>
+    <div class="chapter-title-text">国債は買える？NISAとiDeCoは？</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">国債って自分で買えるの？毎日100円とか積み立てられる？NISAやiDeCoでも買える？株と一緒にポートフォリオに入れるべき？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">1万円から買えるよ。毎日100円積立は不可。NISAでの直接購入も不可だけど間接的な方法はある。全部答えていく。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th>種類</th><th>満期</th><th>金利タイプ</th><th>今の利率目安</th><th>評価</th></tr>
+      <tr><td>固定3年</td><td>3年</td><td>固定</td><td>約0.65%</td><td>短期で安全に置きたい人向け</td></tr>
+      <tr><td>固定5年</td><td>5年</td><td>固定</td><td>約1.0%</td><td>中期</td></tr>
+      <tr><td><strong>変動10年 ← おすすめ</strong></td><td>10年</td><td>半年ごとに変動</td><td><strong>約1.9%</strong></td><td>金利上昇局面で自動的に上がる。今なら最もお得</td></tr>
+    </table></div>
+
+    <div class="callout code">【変動10年がなぜ今お得か】
+通常の固定国債 → 発行時の利率が一生固定
+変動10年 → 半年ごとに「10年国債利回り × 0.66」に再設定される
+
+今の金利上昇局面では、半年ごとに利率が自動的に上がっていく
+→ 「金利上昇の恩恵を自動で受ける」商品
+
+購入場所：SBI証券・楽天証券・銀行窓口（1万円から・毎月1回申込）
+NISA口座で直接購入：不可</div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">ポートフォリオに国債を入れるべき？株と逆相関って聞いたことある。</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">教科書では「逆相関」で安定する。でも今（2026年）はスタグフレーション局面で、株も国債も同時に下がっている。逆相関が壊れた状態。今の局面ではゴールドや外貨の方がヘッジとして機能している。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th>資産</th><th>割合（目安）</th><th>役割</th></tr>
+      <tr><td>全世界株インデックス（NISAで）</td><td>50%</td><td>長期の経済成長に乗る</td></tr>
+      <tr><td>ゴールド</td><td>15%</td><td>インフレ・地政学リスクへのヘッジ</td></tr>
+      <tr><td>外貨・ドル建て資産</td><td>20%</td><td>円安ヘッジ</td></tr>
+      <tr><td>現金・個人向け国債（変動10年）</td><td>15%</td><td>安全資産＋次のチャンスへの待機資金</td></tr>
+    </table></div>
+
+    <div class="nav-bottom">
+      <button onclick="go('ch4')">← 前の話</button>
+      <button onclick="go('ch6')">次の話へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CH6 -->
+<div id="ch6" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第6話</div>
+    <div class="chapter-title-text">住宅ローンの金利は何で決まるのか</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">変動金利は政策金利から来るの？固定金利は国債から来るの？短期プライムレートって何？繰上げ返済がお得なのはなんで？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">変動と固定は「源流」が完全に別々。2つの川がある。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th></th><th>変動金利</th><th>固定金利</th></tr>
+      <tr><td>源流</td><td>日銀の政策金利（0.5%）</td><td>市場の10年国債利回り（2.38%）</td></tr>
+      <tr><td>経路</td><td>政策金利 → 短期プライムレート → 変動ローン</td><td>国債利回り + 銀行コスト → 固定ローン</td></tr>
+      <tr><td>現在の実質金利</td><td>約0.4〜0.6%（ネット銀行）</td><td>約3.0〜3.5%</td></tr>
+      <tr><td>リスク</td><td>日銀利上げで返済額が増える</td><td>今後金利が下がると払いすぎ</td></tr>
+      <tr><td>短期プライムレートとは</td><td>銀行が優良企業に貸す最低金利（現在1.625%）。日銀が利上げするたびに追随して変わる。年1〜2回程度の変更。</td><td>─</td></tr>
+    </table></div>
+
+    <div class="callout code">【変動金利の計算式】
+短期プライムレート（1.625%）−1.0% − 銀行優遇幅（約0.125〜0.4%）= 適用金利
+例：1.625% − 1.0% − 0.125% = 約0.5%（ネット銀行系）
+
+【固定金利の計算式】
+10年国債利回り（2.38%）+ 銀行コスト（約1.0〜1.2%）= 適用金利
+例：2.38% + 1.1% = 約3.48% → 実際の適用は約3.0〜3.5%</div>
+
+    <div class="tbl-wrap" style="margin-top:1.2rem"><table>
+      <tr><th>金利シナリオ</th><th>月返済額</th><th>総利息</th><th>補足</th></tr>
+      <tr><td>変動0.5%（現在）</td><td>約7.7万円</td><td>約234万円</td><td>今の水準</td></tr>
+      <tr><td>変動1.0%（日銀利上げ後）</td><td>約8.4万円</td><td>約528万円</td><td>月+7千円</td></tr>
+      <tr><td>変動1.5%（さらに利上げ）</td><td>約9.2万円</td><td>約864万円</td><td>月+1.5万円</td></tr>
+      <tr><td>固定3.3%（現在）</td><td>約12.4万円</td><td>約2,208万円</td><td>今の固定水準</td></tr>
+    </table></div>
+    <div style="font-size:12px;color:#888;margin-bottom:1.2rem">※3000万円・35年で試算</div>
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">繰上げ返済がお得って言ってたけど、どういう計算でお得なの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">住宅ローンの最初の返済は「ほぼ全額が利子」なんだよ。元本がほとんど減らない。</div></div>
+    </div>
+
+    <div class="callout code">【3000万円・35年・3.3%固定の1回目の返済12.4万円の内訳】
+  元本返済：約4,900円（たった5千円！）
+  利子支払い：約82,500円（ほぼ全部が利子！）
+
+なぜ？
+3000万円 × 3.3% ÷ 12ヶ月 = 82,500円が最初の月の利子
+→ 毎月の返済のほぼ全額が利子に消えていく
+
+【繰上げ返済100万円を5年後に行った場合（金利3.3%・残り30年）】
+  元本が2900万円に減る
+  → 残り30年間の毎月の利子計算の基準が下がる
+  → 利子節約効果：約90〜120万円
+  つまり「100万円を使って90〜120万円を節約」した
+  = 「3.3%の確実なリターン」を得たのと同じ意味
+
+【変動0.5%の場合は？】
+  繰上げ返済の「確実リターン」は0.5%
+  全世界株インデックスの期待リターン（年4〜7%）の方が高い可能性
+  → 繰上げ返済より投資に回す判断も成立</div>
+
+    <div class="nav-bottom">
+      <button onclick="go('ch5')">← 前の話</button>
+      <button onclick="go('ch7')">次の話へ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CH7 -->
+<div id="ch7" class="chapter-section">
+  <div class="chapter-header">
+    <div class="chapter-eyebrow">第7話（最終話）</div>
+    <div class="chapter-title-text">全部つながった ── 5層の因果チェーン</div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="dialogue-row">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">なんか全部バラバラに覚えてた気がする。イランの話と国債と住宅ローンって、本当に一本の線でつながってるの？</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">5層の因果チェーンでつながってる。これが全部わかれば、毎朝ニュースを見るだけで「自分の財布にどう影響するか」が読めるようになる。</div></div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th>層</th><th>何が起きた</th><th>結果・影響</th></tr>
+      <tr><td>① 地政学</td><td>2026年2月28日、米・イスラエルがイランを攻撃。ハメネイ師死亡。革命防衛隊がホルムズ海峡を事実上封鎖。</td><td>世界の原油の20%（日量2000万バレル）の輸送が止まる</td></tr>
+      <tr><td>② エネルギー</td><td>WTI原油が67ドル→最大120ドルに急騰。湾岸精製能力の30〜40%が破壊。IEAが4億バレルの備蓄放出で合意。</td><td>日本のガソリン最大328円試算。フランスでガソリン不足。欧州天然ガス+60%</td></tr>
+      <tr><td>③ 金融基礎</td><td>原油高でインフレ再加速。「日銀が利上げする」という期待が高まる。国債が大量に売られる。</td><td>10年国債利回りが2.38%（今世紀最高）。ドル円は155〜160円。2年債利回りは30年ぶり高水準</td></tr>
+      <tr><td>④ 日本経済</td><td>物価高+景気悪化→スタグフレーション。日銀は利上げも利下げも難しい手詰まり。地銀の含み損拡大。UBS的問題の波及懸念。</td><td>実質賃金がマイナス方向へ再転落。日経平均3.5〜4万円で不安定。スタグフレーション認定</td></tr>
+      <tr><td>⑤ 自分の財布</td><td>光熱費・食品価格上昇。固定住宅ローンが3%超え。変動も日銀次第で上昇。不動産投資妙味が低下。</td><td>NISA分散投資・ゴールド・外貨保有・繰上げ返済の合理性が高まる</td></tr>
+    </table></div>
+
+    <div class="dialogue-row" style="margin-top:1.2rem">
+      <div class="avatar av-s" style="margin:0 auto 0 auto">先</div>
+    </div>
+    <div style="margin:0.75rem 0">
+      <div class="bubble s" style="max-width:100%">毎朝チェックすべき4つの数字を覚えておいて。これ4つを見れば、シナリオのどれが現実化しているかが判断できる。</div>
+    </div>
+
+    <div class="tbl-wrap"><table>
+      <tr><th>指標</th><th>今の水準（2026年3月）</th><th>何がわかるか</th></tr>
+      <tr><td>日本10年国債利回り</td><td>約2.32〜2.38%</td><td>固定ローン金利・銀行含み損・政府利払いの方向性</td></tr>
+      <tr><td>WTI原油価格</td><td>約95〜103ドル</td><td>インフレ加速か緩和か。日本の貿易赤字</td></tr>
+      <tr><td>ドル円</td><td>約155〜160円</td><td>輸入物価・実質賃金・日銀の利上げ圧力</td></tr>
+      <tr><td>日経平均</td><td>約3.5〜4万円台</td><td>日本経済全体の体温計</td></tr>
+    </table></div>
+
+    <div class="callout">
+      4指標が「全部悪化方向」なら悲観シナリオに近づいている。<br>
+      「原油だけ下がってきた」なら外交交渉が進んでいるサイン。<br>
+      毎朝30秒見るだけで、世界の「今どのシナリオか」が読める。
+    </div>
+
+    <div class="dialogue-row" style="margin-top:1.5rem">
+      <div class="avatar av-g">G</div>
+      <div class="bubble-wrap"><div class="speaker">ゲンス</div>
+      <div class="bubble g">最初はスクショの意味すらわからなかったのに、ここまで理解できるようになったのか。金融って「怖いもの」じゃなくて「読めるもの」だったんだな。</div></div>
+    </div>
+    <div class="dialogue-row right" style="margin-top:0.75rem">
+      <div class="avatar av-s">先</div>
+      <div class="bubble-wrap"><div class="speaker r">先生</div>
+      <div class="bubble s">そう。「世界のニュース → 自分の財布」の線が見えると、怖さじゃなくて「準備できる」になる。それがこの本の目的だった。</div></div>
+    </div>
+
+    <div class="summary" style="margin-top:1.5rem">
+      <div class="summary-title">この本で学んだこと</div>
+      <ul class="summary">
+        <li>国債は財務省が発行。日銀は市場で売買することで「お金の量」を操作する</li>
+        <li>政策金利は日銀が決める。国債金利（長期金利）は市場参加者の売り買いが決める</li>
+        <li>価格↓＝利回り↑ は「年間利子 ÷ 購入価格」の割り算で説明できる</li>
+        <li>含み損はまだお金が消えていない「状態」。売ったとき初めて実損になる</li>
+        <li>変動ローンは政策金利連動、固定ローンは国債金利連動の別ルート</li>
+        <li>繰上げ返済は「借入金利分の確実なリターン」。固定3%超えなら優先度が高い</li>
+        <li>イラン戦争→ホルムズ→原油→インフレ→国債金利→住宅ローン→財布 は一本の線でつながっている</li>
+      </ul>
+    </div>
+
+    <div class="nav-bottom">
+      <button onclick="go('ch6')">← 前の話</button>
+      <button onclick="go('toc')">目次に戻る</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function go(id){
+  document.querySelectorAll('.chapter-section').forEach(function(el){el.classList.remove('visible')});
+  document.querySelectorAll('.nav-btn').forEach(function(el){el.classList.remove('active')});
+  var el=document.getElementById(id);
+  if(el) el.classList.add('visible');
+  document.querySelectorAll('.chapter-nav .nav-btn').forEach(function(btn){
+    var oc=btn.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+id+"'")>-1) btn.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
